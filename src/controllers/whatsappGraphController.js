@@ -129,4 +129,12 @@ const createwhatsappMediaHandle = asyncHandler(async (req, res, next) => {
     return res.status(uploadedMedia.status).json({ ...uploadedMedia.data });
 });
 
-export { getRequestHandler, postRequestHandler, deleteRequestHandler, downloadwhatsappMedia, createwhatsappMediaHandle };
+const requestDumpHnadler = asyncHandler(async (req, res, next) => {
+    return res.status(200).json({
+        headers: req.headers,
+        body: req.body,
+        files: req.files
+    });
+});
+
+export { getRequestHandler, postRequestHandler, deleteRequestHandler, downloadwhatsappMedia, createwhatsappMediaHandle, requestDumpHnadler };
