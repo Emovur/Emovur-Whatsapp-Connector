@@ -11,8 +11,8 @@ const upload = multer({ storage: multer.memoryStorage() });
 
 graphConnectorRouter.get("/:phoneNumberId/media", downloadwhatsappMedia);
 graphConnectorRouter.post("/:phoneNumberId/media_handle", multerUpload([{ name: "sample", maxCount: 1 }]), createwhatsappMediaHandle);
-graphConnectorRouter.post("/:phoneNumberId/messages", requestDumpHnadler);
-graphConnectorRouter.post("/:phoneNumberId/marketing_messages", requestDumpHnadler);
+graphConnectorRouter.post("/:phoneNumberId/messages", postRequestHandler);
+graphConnectorRouter.post("/:phoneNumberId/marketing_messages", postRequestHandler);
 
 graphConnectorRouter.get("/*", getRequestHandler);
 graphConnectorRouter.post("/*", upload.any(), postRequestHandler);
